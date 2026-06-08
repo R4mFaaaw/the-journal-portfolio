@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rafa's Journal - Premium Aesthetic</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans min-h-screen dynamic-bg">
+    <canvas
+      id="bgCanvas"
+      class="fixed inset-0 w-full h-full -z-10 pointer-events-none"
+    ></canvas>
+    <header
+      class="relative h-[80vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden border-b border-slate-900"
+    >
+      <div
+        class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[120px] -z-10"
+      ></div>
+      <div
+        class="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[120px] -z-10"
+      ></div>
+
+      <div class="text-center space-y-4 py-20 relative select-none">
+        <h1
+          id="hero-title"
+          class="text-7xl font-extrabold tracking-tight text-white transition-transform duration-75 will-change-transform"
+        >
+          THE JOURNAL<span class="text-amber-500">.</span>
+        </h1>
+
+        <p
+          id="hero-desc"
+          class="text-slate-400 text-sm font-light max-w-md mx-auto leading-relaxed min-h-[40px] transition-transform duration-75 will-change-transform"
+        >
+          Eksplorasi mendalam seputar
+          <span
+            id="typing-text"
+            class="text-amber-400 font-medium border-r-2 border-amber-500 animate-pulse pr-1"
+          ></span>
+        </p>
+      </div>
+
+      <a
+        href="#articles"
+        class="group flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-amber-500/80 hover:text-amber-400 transition-all duration-300"
+      >
+        <span class="font-semibold">Explore Deep Dives</span>
+        <span class="animate-bounce mt-1 text-base">↓</span>
+      </a>
+    </header>
+    <div class="w-full overflow-hidden py-10 relative z-10 select-none">
+      <div
+        class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-950 to-transparent z-20 pointer-events-none"
+      ></div>
+      <div
+        class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-950 to-transparent z-20 pointer-events-none"
+      ></div>
+
+      <div
+        id="logo-marquee"
+        class="flex gap-16 items-center whitespace-nowrap will-change-transform"
+      >
+        <div
+          class="flex gap-16 items-center justify-around min-w-full shrink-0"
+        >
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🌐</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >HTML5</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🎨</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >CSS3</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">⚡</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >JavaScript</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🐍</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >Python</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">💎</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >C++</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">◭</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >Prisma</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🐘</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >PostgreSQL</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="flex gap-16 items-center justify-around min-w-full shrink-0"
+          aria-hidden="true"
+        >
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🌐</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >HTML5</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🎨</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >CSS3</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">⚡</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >JavaScript</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🐍</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >Python</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">💎</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >C++</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">◭</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >Prisma</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center gap-2 opacity-40 hover:opacity-100 transition-opacity duration-300"
+          >
+            <span class="text-3xl">🐘</span
+            ><span
+              class="text-[10px] tracking-widest text-slate-500 font-medium uppercase"
+              >PostgreSQL</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="articles" class="max-w-5xl mx-auto px-6 py-20">
+      <div
+        class="flex items-center justify-between mb-16 border-b border-slate-900 pb-6"
+      >
+        <h2
+          class="text-sm font-bold tracking-widest uppercase text-slate-400 flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Latest
+          Insights
+        </h2>
+        <a
+          href="login.html"
+          class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white px-4 py-2 border border-slate-800 transition-all duration-300"
+        >
+          Admin Gateway →
+        </a>
+      </div>
+
+      <div
+        id="articleContainer"
+        class="grid grid-cols-1 md:grid-cols-2 gap-8"
+      ></div>
+    </main>
+
+    <footer
+      class="border-t border-slate-900 bg-slate-950/50 py-10 text-center text-xs text-slate-600 tracking-widest uppercase"
+    >
+      <p>&copy; 2026 Rafa. Crafted with Code & Passion.</p>
+    </footer>
+
+    <script>
+      const container = document.getElementById("articleContainer");
+      // ========================================================
+      // 1. EFEK DUAL-LAYER PARALLAKS (JUDUL & DESKRIPSI)
+      // ========================================================
+      const heroTitle = document.getElementById("hero-title");
+      const heroDesc = document.getElementById("hero-desc");
+
+      window.addEventListener("scroll", () => {
+        const scrollValue = window.scrollY;
+
+        // Batasi kalkulasi hanya saat posisi scroll masih di area atas (efisiensi performa)
+        if (scrollValue < 500) {
+          // Layer 1: Judul bergerak ke bawah dengan rasio 0.35x dari kecepatan scroll
+          heroTitle.style.transform = `translateY(${scrollValue * 0.35}px)`;
+          heroTitle.style.opacity = 1 - scrollValue / 400;
+
+          // Layer 2: Deskripsi bergerak ke bawah dengan rasio 0.2x (Lebih lambat dari judul)
+          // Perbedaan rasio ini yang menciptakan efek optik 3D / kedalaman ruang yang estetik!
+          heroDesc.style.transform = `translateY(${scrollValue * 0.2}px)`;
+          heroDesc.style.opacity = 1 - scrollValue / 350;
+        }
+      });
+
+      // ========================================================
+      // 2. EFEK AUTO-TYPING & DELETE WORDS (BERIKATAN)
+      // ========================================================
+      const words = [
+        "Software Engineering",
+        "Estetika Desain",
+        "Pengembangan Teknologi Masa Kini",
+      ];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const typingTarget = document.getElementById("typing-text");
+
+      function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        if (isDeleting) {
+          // Efek Menghapus Huruf
+          typingTarget.textContent = currentWord.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          // Efek Mengetik Huruf
+          typingTarget.textContent = currentWord.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        // Penentu Kecepatan Durasi (Mengetik lebih lambat dibanding menghapus)
+        let typeSpeed = isDeleting ? 40 : 80;
+
+        // Jika kata sudah selesai diketik utuh
+        if (!isDeleting && charIndex === currentWord.length) {
+          typeSpeed = 2000; // Jeda diam selama 2 detik saat kata terbaca penuh
+          isDeleting = true;
+        }
+        // Jika kata sudah terhapus habis total
+        else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length; // Pindah ke kata berikutnya di Array
+          typeSpeed = 400; // Jeda sebelum mulai mengetik kata baru
+        }
+
+        setTimeout(typeEffect, typeSpeed);
+      }
+
+      // Jalankan efek mengetik pertama kali saat DOM siap
+      document.addEventListener("DOMContentLoaded", typeEffect);
+
+      // ========================================================
+      // 3. BACKGROUND ANIMASI PARTIKEL MESH ELEKTRIK (CANVAS)
+      // ========================================================
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let particles = [];
+      const particleCount = 45; // Jumlah node partikel (ideal untuk performa mantap)
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      // Blueprint cetakan objek partikel
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.4; // Kecepatan gerak sumbu X (Sangat pelan & tenang)
+          this.vy = (Math.random() - 0.5) * 0.4; // Kecepatan gerak sumbu Y
+          this.radius = Math.random() * 1.5 + 1;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          // Pantulkan jika partikel menabrak dinding batas browser
+          if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+          if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(245, 158, 11, 0.15)"; // Warna amber redup senada tema tema web
+          ctx.fill();
+        }
+      }
+
+      // Instansiasi kumpulan partikel awal
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      // Loop utama jalannya animasi background (60 FPS smooth)
+      function animateBG() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update dan gambar titik partikel
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+
+        // Logika penarikan garis mesh antar partikel terdekat
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            // Jika jarak antar titik di bawah 150px, buat jaring garis transparan
+            if (distance < 150) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(139, 92, 246, ${0.07 * (1 - distance / 150)})`; // Gradasi violet super tipis
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateBG);
+      }
+      animateBG();
+
+      // ========================================================
+      // 4. KONTROL INFINITE CAROUSEL + INTERAKSI SCROLL ACCELERATION
+      // ========================================================
+      const marquee = document.getElementById("logo-marquee");
+
+      let currentTranslate = 0;
+      let baseSpeed = 0.5; // Kecepatan normal jalan otomatis (piksel per frame)
+      let additionalSpeed = 0; // Kecepatan ekstra yang dihasilkan dari momentum scroll
+      const friction = 0.92; // Efek gaya gesek/rem otomatis (semakin mendekati 1, remnya semakin halus)
+
+      // Dengarkan aktivitas scroll dari user
+      window.addEventListener("scroll", () => {
+        // Setiap kali user scroll (baik ke atas atau bawah), kita tambahkan lonjakan kecepatan
+        additionalSpeed += 2.5;
+      });
+
+      function updateMarquee() {
+        // Tambahkan kecepatan dasar dengan lonjakan kecepatan hasil scroll
+        let totalSpeed = baseSpeed + additionalSpeed;
+
+        // Geser posisi X koordinat kontainer marquee ke arah kiri
+        currentTranslate -= totalSpeed;
+
+        // Jika kelompok logo pertama sudah sepenuhnya bergeser melewati layar (-100%),
+        // reset kembali posisinya ke 0 secara instan tanpa terlihat patah oleh mata
+        if (currentTranslate <= -document.body.clientWidth) {
+          currentTranslate = 0;
+        }
+
+        // Terapkan translasi koordinat ke elemen HTML menggunakan hardware-accelerated CSS
+        marquee.style.transform = `translateX(${currentTranslate}px)`;
+
+        // Perlahan kurangi kecepatan ekstra menggunakan sistem gaya gesek/friction
+        // Ini yang membuat animasinya melambat kembali secara halus (smooth damping) saat scroll berhenti
+        additionalSpeed *= friction;
+
+        // Loop fungsi agar berjalan konstan di 60 FPS
+        requestAnimationFrame(updateMarquee);
+      }
+
+      // Jalankan animasi cincin logo setelah seluruh komponen selesai dimuat
+      window.addEventListener("load", updateMarquee);
+
+      fetch("/api/articles")
+        .then((response) => {
+          if (!response.ok) throw new Error("Gagal mengambil data dari server");
+          return response.json();
+        })
+        .then((articles) => {
+          if (!articles || articles.length === 0) {
+            container.innerHTML = `
+                    <p class="text-slate-600 text-sm font-light italic text-center py-12 md:col-span-2">
+                        Belum ada artikel yang diunggah ke server.
+                    </p>
+                `;
+            return;
+          }
+
+          container.innerHTML = articles
+            .map((article) => {
+              const category = article.category || "General";
+              const date = article.date || "Published Recently";
+              const title = article.title || "Untitled Article";
+
+              // ✨ AMAN: Mengubah HTML Quill menjadi teks bersih sebelum di-substring
+              const parser = new DOMParser();
+              const doc = parser.parseFromString(
+                article.content || "",
+                "text/html",
+              );
+              const textMurni =
+                doc.body.textContent || doc.body.innerText || "";
+              const summary =
+                textMurni.length > 120
+                  ? textMurni.substring(0, 120) + "..."
+                  : textMurni;
+
+              return `
+                    <div class="group bg-slate-900/40 border border-slate-900 hover:border-amber-500/30 p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_10px_30px_rgba(245,158,11,0.03)] backdrop-blur-sm relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-500 to-amber-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                        
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="px-2 py-0.5 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[9px] font-bold tracking-widest uppercase rounded-sm">
+                                    ${category}
+                                </span>
+                                <span class="text-[10px] text-slate-500 font-medium">•</span>
+                                <div class="text-[10px] text-slate-400 font-medium tracking-wider uppercase">
+                                    ${date}
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-100 group-hover:text-amber-400 transition-colors duration-300 mb-4 leading-snug">
+                                <a href="detail.html?id=${article.id}" class="after:absolute after:inset-0">${title}</a>
+                            </h3>
+
+                            <p class="text-slate-400 text-sm font-light leading-relaxed mb-6">
+                                ${summary}
+                            </p>
+                        </div>
+
+                        <a href="detail.html?id=${article.id}" class="text-xs text-slate-400 group-hover:text-white font-medium flex items-center gap-1 transition-all duration-300 relative z-10">
+                            Read Full Insight <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                    </div>
+                `;
+            })
+            .join("");
+        })
+        .catch((error) => {
+          console.error("Error saat merender artikel:", error);
+          container.innerHTML = `<p class="text-red-400 text-sm text-center md:col-span-2">Gagal memuat artikel dari server.</p>`;
+        });
+    </script>
+  </body>
+</html>

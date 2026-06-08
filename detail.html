@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Article...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-slate-900 px-6 py-4 flex justify-between items-center max-w-4xl w-full mx-auto">
+        <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-xs uppercase tracking-widest text-slate-400 font-medium">Aesthetic Blog Space</span>
+        </div>
+        <a href="index.html" class="text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <main class="max-w-2xl w-full mx-auto px-6 py-12 flex-grow">
+        
+        <div id="article-detail" class="space-y-6 hidden">
+            <p id="art-date" class="text-xs uppercase tracking-widest text-amber-500/80 font-medium"></p>
+            
+            <h1 id="art-title" class="text-4xl font-bold tracking-tight text-white leading-tight"></h1>
+            
+            <div class="w-full border border-slate-900 overflow-hidden">
+                <img id="art-image" src="" alt="Cover" class="w-full h-auto object-cover max-h-[400px]">
+            </div>
+            
+            <div id="art-content" class="text-slate-300 leading-relaxed font-light text-base whitespace-pre-line pt-4"></div>
+        </div>
+
+        <div id="loading" class="text-center py-20 text-slate-500 text-sm font-light">
+            Loading reading space...
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleId = urlParams.get('id');
+
+            if (!articleId) {
+                alert('ID Artikel tidak ditemukan!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/articles/${articleId}`);
+                
+                if (!response.ok) {
+                    throw new Error('Artikel tidak ditemukan di database PostgreSQL.');
+                }
+
+                const article = await response.json();
+
+                // Memasukkan data ke elemen HTML yang dijamin ADA di atas
+                document.title = `${article.title} - Blog`;
+                document.getElementById('art-title').innerHTML = article.title;
+                document.getElementById('art-date').innerHTML = article.date || 'Published Recently';
+                document.getElementById('art-content').innerHTML = article.content;
+                
+                if (article.image) {
+                    document.getElementById('art-image').src = article.image;
+                    document.getElementById('art-image').parentElement.classList.remove('hidden');
+                } else {
+                    document.getElementById('art-image').parentElement.classList.add('hidden');
+                }
+
+                // Sembunyikan loading, munculkan artikel
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('article-detail').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error saat memuat detail artikel:', error);
+                
+                // Cek keamanan elemen loading sebelum menyuntikkan pesan error
+                const loadingElement = document.getElementById('loading');
+                if (loadingElement) {
+                    loadingElement.innerHTML = `
+                        <div class="text-center p-6 bg-red-950/20 border border-red-900/50 max-w-md mx-auto">
+                            <p class="text-red-400 text-sm font-medium">Gagal memuat halaman bacaan.</p>
+                            <p class="text-slate-500 text-xs mt-1 font-light">${error.message}</p>
+                            <a href="index.html" class="inline-block mt-4 text-xs uppercase tracking-widest text-amber-500 hover:underline">← Kembali ke Beranda</a>
+                        </div>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

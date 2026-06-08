@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans h-screen flex items-center justify-center px-4">
+
+    <div class="max-w-sm w-full bg-zinc-900 border border-zinc-800 p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-xl font-light tracking-widest uppercase text-white mb-2">Admin Gate</h1>
+            <p class="text-zinc-500 text-xs font-light">Masukkan password rahasia untuk masuk.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label class="text-[10px] uppercase tracking-widest text-zinc-400 font-light block mb-2">Password</label>
+                <input type="password" id="password" placeholder="••••••••" 
+                    class="w-full bg-zinc-950 border border-zinc-800 rounded-none px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-zinc-500 transition-colors duration-300" required>
+            </div>
+            
+            <p id="errorMessage" class="text-red-400 text-xs hidden">Password salah, akses ditolak!</p>
+
+            <button type="submit" class="w-full bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs uppercase tracking-widest py-3 transition-colors duration-300">
+                Verify
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah halaman reload saat submit
+            
+            const passwordInput = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Kita sebut saja password rahasianya adalah "adminrpl" (bisa kamu ganti)
+            if (passwordInput === 'qwerty') {
+                // Jika benar, simpan status login di memori browser (localStorage)
+                localStorage.setItem('isAdminLoggedIn', 'true');
+                // Alihkan ke halaman admin
+                window.location.href = 'admin.html';
+            } else {
+                // Jika salah, munculkan pesan error
+                errorMsg.classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>

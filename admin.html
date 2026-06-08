@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Write New Journal</title>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+    
+    <nav class="border-b border-slate-900 px-6 py-4 flex justify-between items-center max-w-4xl w-full mx-auto">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="text-xs uppercase tracking-widest text-slate-400 font-medium">Aesthetic Admin Panel</span>
+      </div>
+      <a href="index.html" class="text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300">
+        ← View Public Site
+      </a>
+    </nav>
+
+    <main class="max-w-2xl w-full mx-auto px-6 py-12 flex-grow space-y-16">
+      <div>
+        <div class="mb-10">
+          <h1 class="text-3xl font-bold tracking-tight text-white mb-2">Publish New Article</h1>
+          <p class="text-slate-500 text-sm font-light">Tulis wawasan barumu dan unggah cover gambar terbaik.</p>
+        </div>
+
+        <form id="articleForm" class="space-y-6">
+          <div class="flex flex-col gap-2">
+            <label for="title" class="text-xs uppercase tracking-widest text-slate-400 font-medium">Article Title</label>
+            <input type="text" id="title" placeholder="Mengenal Keindahan Clean Code" class="w-full bg-slate-900 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-amber-500/50 transition-colors duration-300" required />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="image" class="text-xs uppercase tracking-widest text-slate-400 font-medium">Cover Image File (Optional)</label>
+            <input type="file" id="image" accept="image/*" class="w-full bg-slate-900 border border-slate-800 rounded-none px-4 py-3 text-sm text-slate-400 file:mr-4 file:py-1 file:px-3 file:border-0 file:text-xs file:font-semibold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 transition-colors duration-300" />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="category" class="text-xs uppercase tracking-widest text-slate-400 font-medium">Category</label>
+            <select id="category" name="category" class="w-full bg-slate-900 border border-slate-800 text-slate-100 px-4 py-3 rounded-none focus:outline-none focus:border-amber-500 transition-colors duration-300 cursor-pointer">
+              <option value="Web Dev">🌐 Web Development</option>
+              <option value="Cyber Security">🛡️ Cyber Security</option>
+              <option value="Finance">📈 Finance / Trading</option>
+              <option value="Tech">💻 Tech & Hardware</option>
+              <option value="General">📝 General Insight</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs uppercase tracking-widest text-slate-400 font-medium">Content</label>
+            <div id="editor-container" class="bg-slate-900 border border-slate-800 text-slate-200 min-h-[300px]"></div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full md:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-widest px-8 py-4 transition-all duration-300 active:scale-[0.98]">
+              Publish Article
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <hr class="border-slate-900" />
+
+      <div>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold tracking-tight text-white mb-1">Manage Extant Articles</h2>
+          <p class="text-slate-500 text-xs font-light">Modifikasi atau hapus artikel yang sudah masuk ke database PostgreSQL.</p>
+        </div>
+        <div id="admin-article-list" class="space-y-4"></div>
+      </div>
+    </main>
+
+    <div id="editModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-6 z-50">
+      <div class="bg-slate-900 border border-slate-800 p-6 w-full max-w-lg space-y-4 relative overflow-y-auto max-h-[90vh]">
+        <h3 class="text-lg font-bold text-white uppercase tracking-wider text-amber-500">Edit Article</h3>
+        <input type="hidden" id="edit-id" />
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] uppercase tracking-widest text-slate-400">Title</label>
+          <input type="text" id="edit-title" class="w-full bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500/50" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[10px] uppercase tracking-widest text-slate-400">Change Cover (Optional)</label>
+          <input type="file" id="edit-image" accept="image/*" class="w-full bg-slate-950 border border-slate-800 px-3 py-2 text-xs text-slate-400" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="edit-category" class="text-[10px] uppercase tracking-widest text-slate-400">Category</label>
+          <select id="edit-category" class="w-full bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500/50 cursor-pointer">
+            <option value="Web Dev">🌐 Web Development</option>
+            <option value="Cyber Security">🛡️ Cyber Security</option>
+            <option value="Finance">📈 Finance / Trading</option>
+            <option value="Tech">💻 Tech & Hardware</option>
+            <option value="General">📝 General Insight</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs uppercase tracking-widest text-slate-400 font-medium">Content</label>
+          <div id="edit-editor-container" class="bg-slate-900 border border-slate-800 text-slate-200 min-h-[200px]"></div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button onclick="tutupModalEdit()" class="text-xs uppercase tracking-widest text-slate-400 hover:text-white px-4 py-2 transition-colors">Cancel</button>
+          <button onclick="simpanPerubahanArtikel()" class="bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest px-4 py-2 hover:bg-amber-400 transition-colors">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-600 tracking-widest uppercase">
+      <p>Logged in as Creator</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+
+    <script>
+      const API_URL = "/api/articles";
+      let daftarArtikelLokal = [];
+
+      // 1. Inisialisasi Quill Form Utama dengan Toolbar Lengkap Google Docs
+      const quillUtama = new Quill('#editor-container', {
+        theme: 'snow',
+        modules: {
+          toolbar: [
+            [{ 'font': [] }, { 'size': [] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'color': [] }, { 'background': [] }],
+            [{ 'align': [] }],
+            ['clean']
+          ]
+        }
+      });
+
+      let quillEdit = null; // Menyimpan satu instance modal edit global
+
+      // 2. READ DATA: Ambil & Render di Dashboard Manajemen
+      async function muatUlangDaftarArtikel() {
+        const container = document.getElementById("admin-article-list");
+        try {
+          const response = await fetch(API_URL);
+          daftarArtikelLokal = await response.json();
+
+          container.innerHTML = "";
+
+          if (daftarArtikelLokal.length === 0) {
+            container.innerHTML = '<p class="text-slate-600 text-xs font-light py-4 italic">Belum ada artikel.</p>';
+            return;
+          }
+
+          daftarArtikelLokal.forEach((article) => {
+            const articleCard = `
+                <div class="article-item bg-slate-900 border border-slate-800/60 p-4 flex justify-between items-center transition-all duration-300 hover:border-slate-800">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[8px] font-bold tracking-widest uppercase rounded-sm">
+                                ${article.category || 'General'}
+                            </span>
+                            <h4 class="text-sm font-semibold text-slate-200">${article.title}</h4>
+                        </div>
+                        <p class="text-[10px] text-slate-500 font-light mt-1">${article.date}</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="bukaFormEdit(${article.id})" class="text-xs uppercase tracking-widest text-amber-500/80 hover:text-amber-400 font-medium transition-colors">
+                            Edit
+                        </button>
+                        <button onclick="hapusArtikel(${article.id})" class="text-xs uppercase tracking-widest text-red-500/80 hover:text-red-400 font-medium transition-colors">
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += articleCard;
+          });
+        } catch (error) {
+          console.error("Gagal memuat daftar:", error);
+        }
+      }
+
+      // 3. CREATE DATA: Submit handler untuk upload artikel baru
+      document.getElementById("articleForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        formData.append("title", document.getElementById("title").value);
+        formData.append("content", quillUtama.root.innerHTML); // Mengambil format teks HTML murni
+        formData.append("category", document.getElementById("category").value);
+        
+        const imageInput = document.getElementById("image").files[0];
+        if (imageInput) formData.append("image", imageInput);
+
+        try {
+          const response = await fetch(API_URL, { method: "POST", body: formData });
+          if (response.ok) {
+            alert("Artikel baru dengan kategori & style tulisan berhasil diunggah!");
+            document.getElementById("articleForm").reset();
+            quillUtama.setContents([]); // Kosongkan canvas teks editor utama
+            muatUlangDaftarArtikel();
+          }
+        } catch (error) {
+          console.error("Gagal mengirim data:", error);
+        }
+      });
+
+      // 4. DELETE DATA: Hapus data permanen
+      async function hapusArtikel(id) {
+        if (confirm("Apakah kamu yakin ingin menghapus artikel ini dari database?")) {
+          try {
+            const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+            if (response.ok) { alert("Artikel terhapus!"); muatUlangDaftarArtikel(); }
+          } catch (error) { console.error(error); }
+        }
+      }
+
+      // 5. UPDATE DATA: Tampilkan modal edit dan inisialisasi Quill Edit secara Real-time
+      function bukaFormEdit(id) {
+        const article = daftarArtikelLokal.find(a => a.id === id);
+        if (!article) return;
+
+        document.getElementById("edit-id").value = article.id;
+        document.getElementById("edit-title").value = article.title;
+        
+        // Atur isi kategori pada modal edit
+        const editCategoryElem = document.getElementById("edit-category");
+        if (editCategoryElem) editCategoryElem.value = article.category || 'General';
+
+        // 🌟 Kunci Sukses: Hilangkan kelas hidden dulu, baru bangun objek Quill-nya!
+        document.getElementById("editModal").classList.remove("hidden");
+
+        if (!quillEdit) {
+            quillEdit = new Quill('#edit-editor-container', {
+              theme: 'snow',
+              modules: {
+                toolbar: [
+                  ['bold', 'italic', 'underline'],
+                  [{ 'color': [] }],
+                  [{ 'align': [] }],
+                  ['clean']
+                ]
+              }
+            });
+        }
+
+        // Berikan delay sangat tipis (50ms) agar DOM sepenuhnya siap diisi teks HTML
+        setTimeout(() => {
+            quillEdit.root.innerHTML = article.content || '';
+        }, 50);
+      }
+
+      function tutupModalEdit() {
+        document.getElementById("editModal").classList.add("hidden");
+      }
+
+      // Kirim hasil perubahan data edit ke server backend
+      async function simpanPerubahanArtikel() {
+        const id = document.getElementById("edit-id").value;
+        const title = document.getElementById("edit-title").value;
+        const contentHTML = quillEdit ? quillEdit.root.innerHTML : '';
+        const imageInput = document.getElementById("edit-image").files[0];
+        const categoryValue = document.getElementById("edit-category").value;
+
+        const formData = new FormData();
+        formData.append("title", title);
+        formData.append("content", contentHTML);
+        formData.append("category", categoryValue);
+        if (imageInput) formData.append("image", imageInput);
+
+        try {
+          const response = await fetch(`${API_URL}/${id}`, { method: "PUT", body: formData });
+          if (response.ok) {
+            alert("Perubahan artikel berformat berhasil disimpan!");
+            tutupModalEdit();
+            muatUlangDaftarArtikel();
+          }
+        } catch (error) {
+          console.error("Gagal mengupdate perubahan artikel:", error);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", muatUlangDaftarArtikel);
+    </script>
+  </body>
+</html>
